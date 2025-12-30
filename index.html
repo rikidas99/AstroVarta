@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AstroVarta - Your Cosmic Guide</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:wght@300;400;600&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      overflow-x: hidden;
+    }
+
+    .main-wrapper {
+      width: 100%;
+      min-height: 100%;
+      overflow-y: auto;
+    }
+
+    .cosmic-bg {
+      background: linear-gradient(135deg, #0a0e27 0%, #1a1042 50%, #2d1b4e 100%);
+      position: relative;
+    }
+
+    .stars {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .star {
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+      animation: twinkle 3s infinite;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 1; }
+    }
+
+    .glow-text {
+      text-shadow: 0 0 20px rgba(255, 215, 0, 0.5), 0 0 40px rgba(255, 215, 0, 0.3);
+    }
+
+    .service-card {
+      backdrop-filter: blur(10px);
+      transition: all 0.4s ease;
+      border: 1px solid rgba(255, 215, 0, 0.2);
+    }
+
+    .service-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(255, 215, 0, 0.3);
+      border-color: rgba(255, 215, 0, 0.5);
+    }
+
+    .cta-button {
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .cta-button::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.3);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+
+    .cta-button:hover::before {
+      width: 300px;
+      height: 300px;
+    }
+
+    .cta-button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 30px rgba(255, 215, 0, 0.5);
+    }
+
+    .zodiac-symbol {
+      font-size: 3rem;
+      opacity: 0.8;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+
+    .floating {
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .content-section {
+      position: relative;
+      z-index: 1;
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div class="main-wrapper cosmic-bg">
+   <div class="stars" id="stars"></div><!-- Header -->
+   <header class="content-section py-6 px-6">
+    <nav class="max-w-7xl mx-auto flex justify-between items-center">
+     <div>
+      <h1 id="site-title" class="text-3xl font-bold glow-text" style="font-family: 'Cinzel', serif; color: #ffd700;">AstroVarta</h1>
+      <p id="tagline" class="text-sm" style="font-family: 'Cormorant Garamond', serif; color: #e6d5b8;">Your Cosmic Guide to Life's Mysteries</p>
+     </div><button id="header-cta" class="cta-button px-6 py-3 rounded-full font-semibold" style="background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%); color: #1a1042; font-family: 'Cinzel', serif;"> Book Your Consultation </button>
+    </nav>
+   </header><!-- Hero Section -->
+   <section class="content-section py-20 px-6">
+    <div class="max-w-5xl mx-auto text-center">
+     <div class="floating mb-8">
+      <div class="zodiac-symbol">
+       ✨
+      </div>
+     </div>
+     <h2 id="hero-title" class="text-6xl font-bold mb-6 glow-text" style="font-family: 'Cinzel', serif; color: #ffd700;">Discover Your Destiny</h2>
+     <p id="hero-subtitle" class="text-xl mb-12 max-w-3xl mx-auto" style="font-family: 'Cormorant Garamond', serif; color: #e6d5b8; line-height: 1.8;">Connect with expert astrologers who illuminate your path through the cosmos. Find clarity, guidance, and solutions to life's most profound questions through ancient wisdom and celestial insights.</p><button id="hero-cta" class="cta-button px-10 py-5 rounded-full text-xl font-bold" style="background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%); color: #1a1042; font-family: 'Cinzel', serif;"> Book Your Consultation </button>
+    </div>
+   </section><!-- Services Section -->
+   <section class="content-section py-20 px-6">
+    <div class="max-w-7xl mx-auto">
+     <h3 id="services-title" class="text-5xl font-bold text-center mb-16 glow-text" style="font-family: 'Cinzel', serif; color: #ffd700;">Our Services</h3>
+     <div class="grid grid-cols-1 md:grid-cols-3 gap-8"><!-- Service 1 -->
+      <div class="service-card p-8 rounded-2xl" style="background: rgba(26, 16, 66, 0.6);">
+       <div class="text-5xl mb-4">
+        🌙
+       </div>
+       <h4 id="service-1-title" class="text-2xl font-bold mb-4" style="font-family: 'Cinzel', serif; color: #ffd700;">Birth Chart Reading</h4>
+       <p style="font-family: 'Cormorant Garamond', serif; color: #e6d5b8; line-height: 1.6;">Unlock the secrets written in the stars at your birth. Understand your personality, strengths, and life purpose.</p>
+      </div><!-- Service 2 -->
+      <div class="service-card p-8 rounded-2xl" style="background: rgba(26, 16, 66, 0.6);">
+       <div class="text-5xl mb-4">
+        ⭐
+       </div>
+       <h4 id="service-2-title" class="text-2xl font-bold mb-4" style="font-family: 'Cinzel', serif; color: #ffd700;">Career Guidance</h4>
+       <p style="font-family: 'Cormorant Garamond', serif; color: #e6d5b8; line-height: 1.6;">Navigate your professional journey with cosmic wisdom. Find the career path aligned with your celestial blueprint.</p>
+      </div><!-- Service 3 -->
+      <div class="service-card p-8 rounded-2xl" style="background: rgba(26, 16, 66, 0.6);">
+       <div class="text-5xl mb-4">
+        💫
+       </div>
+       <h4 id="service-3-title" class="text-2xl font-bold mb-4" style="font-family: 'Cinzel', serif; color: #ffd700;">Relationship Compatibility</h4>
+       <p style="font-family: 'Cormorant Garamond', serif; color: #e6d5b8; line-height: 1.6;">Discover the cosmic connection between souls. Understand relationship dynamics through astrological insights.</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- Why Choose Us Section -->
+   <section class="content-section py-20 px-6">
+    <div class="max-w-5xl mx-auto text-center">
+     <h3 class="text-4xl font-bold mb-12 glow-text" style="font-family: 'Cinzel', serif; color: #ffd700;">Why Choose AstroVarta?</h3>
+     <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-left">
+      <div class="p-6">
+       <div class="text-3xl mb-3">
+        🔮
+       </div>
+       <h4 class="text-xl font-bold mb-3" style="font-family: 'Cinzel', serif; color: #ffd700;">Expert Astrologers</h4>
+       <p style="font-family: 'Cormorant Garamond', serif; color: #e6d5b8;">Certified professionals with decades of experience in Vedic and Western astrology.</p>
+      </div>
+      <div class="p-6">
+       <div class="text-3xl mb-3">
+        🌟
+       </div>
+       <h4 class="text-xl font-bold mb-3" style="font-family: 'Cinzel', serif; color: #ffd700;">Personalized Readings</h4>
+       <p style="font-family: 'Cormorant Garamond', serif; color: #e6d5b8;">Every consultation is tailored to your unique cosmic signature and life circumstances.</p>
+      </div>
+      <div class="p-6">
+       <div class="text-3xl mb-3">
+        🌙
+       </div>
+       <h4 class="text-xl font-bold mb-3" style="font-family: 'Cinzel', serif; color: #ffd700;">Confidential &amp; Secure</h4>
+       <p style="font-family: 'Cormorant Garamond', serif; color: #e6d5b8;">Your privacy is sacred. All consultations are completely confidential.</p>
+      </div>
+      <div class="p-6">
+       <div class="text-3xl mb-3">
+        ✨
+       </div>
+       <h4 class="text-xl font-bold mb-3" style="font-family: 'Cinzel', serif; color: #ffd700;">Practical Solutions</h4>
+       <p style="font-family: 'Cormorant Garamond', serif; color: #e6d5b8;">Receive actionable guidance and remedies to navigate life's challenges.</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- Final CTA Section -->
+   <section class="content-section py-20 px-6">
+    <div class="max-w-4xl mx-auto text-center p-12 rounded-3xl" style="background: rgba(255, 215, 0, 0.1); border: 2px solid rgba(255, 215, 0, 0.3);">
+     <h3 class="text-4xl font-bold mb-6 glow-text" style="font-family: 'Cinzel', serif; color: #ffd700;">Begin Your Cosmic Journey Today</h3>
+     <p class="text-lg mb-8" style="font-family: 'Cormorant Garamond', serif; color: #e6d5b8;">The stars have aligned for this moment. Take the first step towards clarity and enlightenment.</p><button id="final-cta" class="cta-button px-12 py-5 rounded-full text-xl font-bold" style="background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%); color: #1a1042; font-family: 'Cinzel', serif;"> Book Your Consultation </button>
+    </div>
+   </section><!-- Footer -->
+   <footer class="content-section py-8 px-6 border-t" style="border-color: rgba(255, 215, 0, 0.2);">
+    <div class="max-w-7xl mx-auto text-center">
+     <p id="footer-text" style="font-family: 'Cormorant Garamond', serif; color: #e6d5b8;">© 2024 AstroVarta. All rights reserved.</p>
+    </div>
+   </footer>
+  </div>
+  <script>
+    // Create starfield
+    function createStars() {
+      const starsContainer = document.getElementById('stars');
+      const starCount = 100;
+      
+      for (let i = 0; i < starCount; i++) {
+        const star = document.createElement('div');
+        star.className = 'star';
+        star.style.width = Math.random() * 3 + 'px';
+        star.style.height = star.style.width;
+        star.style.left = Math.random() * 100 + '%';
+        star.style.top = Math.random() * 100 + '%';
+        star.style.animationDelay = Math.random() * 3 + 's';
+        starsContainer.appendChild(star);
+      }
+    }
+
+    createStars();
+
+    // CTA Button functionality
+    const ctaButtons = document.querySelectorAll('.cta-button');
+    
+    ctaButtons.forEach(button => {
+      button.addEventListener('click', function() {
+        // Create consultation modal
+        const modal = document.createElement('div');
+        modal.style.cssText = `
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          background: rgba(0, 0, 0, 0.8);
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          z-index: 1000;
+          animation: fadeIn 0.3s ease;
+        `;
+        
+        modal.innerHTML = `
+          <div style="background: linear-gradient(135deg, #1a1042 0%, #2d1b4e 100%); padding: 40px; border-radius: 20px; max-width: 500px; width: 90%; border: 2px solid #ffd700; position: relative;">
+            <button id="close-modal" style="position: absolute; top: 15px; right: 15px; background: none; border: none; color: #ffd700; font-size: 28px; cursor: pointer; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 50%; transition: all 0.3s ease;" onmouseover="this.style.background='rgba(255,215,0,0.2)'" onmouseout="this.style.background='none'">×</button>
+            <h3 style="font-family: 'Cinzel', serif; color: #ffd700; font-size: 28px; margin-bottom: 20px; text-align: center;">Book Your Consultation</h3>
+            <form id="consultation-form" style="display: flex; flex-direction: column; gap: 15px;">
+              <input type="text" placeholder="Your Name" required style="padding: 12px; border-radius: 8px; border: 1px solid rgba(255,215,0,0.3); background: rgba(255,255,255,0.1); color: #e6d5b8; font-family: 'Cormorant Garamond', serif; font-size: 16px;">
+              <input type="email" placeholder="Your Email" required style="padding: 12px; border-radius: 8px; border: 1px solid rgba(255,215,0,0.3); background: rgba(255,255,255,0.1); color: #e6d5b8; font-family: 'Cormorant Garamond', serif; font-size: 16px;">
+              <input type="tel" placeholder="Phone Number" required style="padding: 12px; border-radius: 8px; border: 1px solid rgba(255,215,0,0.3); background: rgba(255,255,255,0.1); color: #e6d5b8; font-family: 'Cormorant Garamond', serif; font-size: 16px;">
+              <select required style="padding: 12px; border-radius: 8px; border: 1px solid rgba(255,215,0,0.3); background: rgba(255,255,255,0.1); color: #e6d5b8; font-family: 'Cormorant Garamond', serif; font-size: 16px;">
+                <option value="">Select Service</option>
+                <option value="birth-chart">Birth Chart Reading</option>
+                <option value="career">Career Guidance</option>
+                <option value="relationship">Relationship Compatibility</option>
+                <option value="general">General Consultation</option>
+              </select>
+              <textarea placeholder="Tell us about your concerns..." rows="4" style="padding: 12px; border-radius: 8px; border: 1px solid rgba(255,215,0,0.3); background: rgba(255,255,255,0.1); color: #e6d5b8; font-family: 'Cormorant Garamond', serif; font-size: 16px; resize: vertical;"></textarea>
+              <button type="submit" style="padding: 15px; border-radius: 50px; border: none; background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%); color: #1a1042; font-family: 'Cinzel', serif; font-size: 18px; font-weight: bold; cursor: pointer; transition: all 0.3s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">Submit Request</button>
+            </form>
+          </div>
+        `;
+        
+        document.body.appendChild(modal);
+        
+        // Close modal functionality
+        document.getElementById('close-modal').addEventListener('click', function() {
+          modal.style.animation = 'fadeOut 0.3s ease';
+          setTimeout(() => modal.remove(), 300);
+        });
+        
+        modal.addEventListener('click', function(e) {
+          if (e.target === modal) {
+            modal.style.animation = 'fadeOut 0.3s ease';
+            setTimeout(() => modal.remove(), 300);
+          }
+        });
+        
+        // Form submission
+        document.getElementById('consultation-form').addEventListener('submit', function(e) {
+          e.preventDefault();
+          
+          // Show success message
+          const formContainer = this.parentElement;
+          formContainer.innerHTML = `
+            <div style="text-align: center; padding: 20px;">
+              <div style="font-size: 60px; margin-bottom: 20px;">✨</div>
+              <h3 style="font-family: 'Cinzel', serif; color: #ffd700; font-size: 24px; margin-bottom: 15px;">Request Received!</h3>
+              <p style="font-family: 'Cormorant Garamond', serif; color: #e6d5b8; font-size: 18px; line-height: 1.6;">Thank you for reaching out. Our expert astrologers will contact you within 24 hours to schedule your consultation.</p>
+              <button onclick="this.closest('[style*=fixed]').remove()" style="margin-top: 25px; padding: 12px 30px; border-radius: 50px; border: none; background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%); color: #1a1042; font-family: 'Cinzel', serif; font-size: 16px; font-weight: bold; cursor: pointer;">Close</button>
+            </div>
+          `;
+        });
+      });
+    });
+
+    // Element SDK Configuration
+    const defaultConfig = {
+      site_title: "AstroVarta",
+      tagline: "Your Cosmic Guide to Life's Mysteries",
+      hero_title: "Discover Your Destiny",
+      hero_subtitle: "Connect with expert astrologers who illuminate your path through the cosmos. Find clarity, guidance, and solutions to life's most profound questions through ancient wisdom and celestial insights.",
+      cta_button: "Book Your Consultation",
+      services_title: "Our Services",
+      service_1_title: "Birth Chart Reading",
+      service_2_title: "Career Guidance",
+      service_3_title: "Relationship Compatibility",
+      footer_text: "© 2024 AstroVarta. All rights reserved."
+    };
+
+    async function onConfigChange(config) {
+      document.getElementById('site-title').textContent = config.site_title || defaultConfig.site_title;
+      document.getElementById('tagline').textContent = config.tagline || defaultConfig.tagline;
+      document.getElementById('hero-title').textContent = config.hero_title || defaultConfig.hero_title;
+      document.getElementById('hero-subtitle').textContent = config.hero_subtitle || defaultConfig.hero_subtitle;
+      
+      const ctaText = config.cta_button || defaultConfig.cta_button;
+      document.getElementById('header-cta').textContent = ctaText;
+      document.getElementById('hero-cta').textContent = ctaText;
+      document.getElementById('final-cta').textContent = ctaText;
+      
+      document.getElementById('services-title').textContent = config.services_title || defaultConfig.services_title;
+      document.getElementById('service-1-title').textContent = config.service_1_title || defaultConfig.service_1_title;
+      document.getElementById('service-2-title').textContent = config.service_2_title || defaultConfig.service_2_title;
+      document.getElementById('service-3-title').textContent = config.service_3_title || defaultConfig.service_3_title;
+      document.getElementById('footer-text').textContent = config.footer_text || defaultConfig.footer_text;
+    }
+
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [],
+        borderables: [],
+        fontEditable: undefined,
+        fontSizeable: undefined
+      };
+    }
+
+    function mapToEditPanelValues(config) {
+      return new Map([
+        ["site_title", config.site_title || defaultConfig.site_title],
+        ["tagline", config.tagline || defaultConfig.tagline],
+        ["hero_title", config.hero_title || defaultConfig.hero_title],
+        ["hero_subtitle", config.hero_subtitle || defaultConfig.hero_subtitle],
+        ["cta_button", config.cta_button || defaultConfig.cta_button],
+        ["services_title", config.services_title || defaultConfig.services_title],
+        ["service_1_title", config.service_1_title || defaultConfig.service_1_title],
+        ["service_2_title", config.service_2_title || defaultConfig.service_2_title],
+        ["service_3_title", config.service_3_title || defaultConfig.service_3_title],
+        ["footer_text", config.footer_text || defaultConfig.footer_text]
+      ]);
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+  </script>
+  <style>
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    
+    @keyframes fadeOut {
+      from { opacity: 1; }
+      to { opacity: 0; }
+    }
+  </style>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9b63683143b6257c',t:'MTc2NzExNzMxNS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
